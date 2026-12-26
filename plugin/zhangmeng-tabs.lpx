@@ -1,0 +1,32 @@
+#!name = 掌盟首页标签过滤
+#!desc = 隐藏掌上英雄联盟首页顶部不需要的标签，在插件设置里逐个开关（打开=隐藏）。改完杀掉掌盟重新打开生效。
+#!author = mouse
+#!tag = 掌盟,标签
+[Argument]
+hide_recommend = switch,false,tag=隐藏「综合」
+hide_hexaram = switch,false,tag=隐藏「海斗4.0」
+hide_activity = switch,false,tag=隐藏「活动」
+hide_jade = switch,false,tag=隐藏「经典模式」
+hide_moment = switch,false,tag=隐藏「时刻点评」
+hide_circle = switch,false,tag=隐藏「同城」
+hide_notice = switch,false,tag=隐藏「公告」
+hide_pifu = switch,false,tag=隐藏「皮肤资讯」
+hide_hero_hub = switch,false,tag=隐藏「新英雄洛克」
+hide_jeuhuoge = switch,false,tag=隐藏「绝活哥」
+hide_ipjingxuan = switch,false,tag=隐藏「IP精选」
+hide_ugc_lol_fous = switch,false,tag=隐藏「关注」
+[Rewrite]
+response if ${hide_recommend} == true && ${url} ~= /^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/v3\/channel/ then response.json.jq(".data |= map(select(.key != \"recommend\"))")
+response if ${hide_hexaram} == true && ${url} ~= /^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/v3\/channel/ then response.json.jq(".data |= map(select(.key != \"hexaram\"))")
+response if ${hide_activity} == true && ${url} ~= /^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/v3\/channel/ then response.json.jq(".data |= map(select(.key != \"activity\"))")
+response if ${hide_jade} == true && ${url} ~= /^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/v3\/channel/ then response.json.jq(".data |= map(select(.key != \"jade\"))")
+response if ${hide_moment} == true && ${url} ~= /^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/v3\/channel/ then response.json.jq(".data |= map(select(.key != \"moment\"))")
+response if ${hide_circle} == true && ${url} ~= /^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/v3\/channel/ then response.json.jq(".data |= map(select(.key != \"circle\"))")
+response if ${hide_notice} == true && ${url} ~= /^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/v3\/channel/ then response.json.jq(".data |= map(select(.key != \"notice\"))")
+response if ${hide_pifu} == true && ${url} ~= /^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/v3\/channel/ then response.json.jq(".data |= map(select(.key != \"pifu\"))")
+response if ${hide_hero_hub} == true && ${url} ~= /^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/v3\/channel/ then response.json.jq(".data |= map(select(.key != \"hero_hub\"))")
+response if ${hide_jeuhuoge} == true && ${url} ~= /^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/v3\/channel/ then response.json.jq(".data |= map(select(.key != \"jeuhuoge\"))")
+response if ${hide_ipjingxuan} == true && ${url} ~= /^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/v3\/channel/ then response.json.jq(".data |= map(select(.key != \"ipjingxuan\"))")
+response if ${hide_ugc_lol_fous} == true && ${url} ~= /^https:\/\/mlol\.qt\.qq\.com\/go\/zone\/v3\/channel/ then response.json.jq(".data |= map(select(.key != \"ugc_lol_fous\"))")
+[MITM]
+hostname = mlol.qt.qq.com
